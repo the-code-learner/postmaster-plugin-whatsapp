@@ -1,0 +1,32 @@
+name: Archived WhatsApp source checks (no network, no accounts)
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source-only migration snapshot
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import ast
+          root=Path("legacy_v990/src/postmaster/whatsapp_v990")
+          assert root.exists(), "legacy WhatsApp source must be archived"
+          paths=sorted(root.glob("*.py"))
+          assert len(paths)>=20, "expected complete legacy transport/protocol implementation"
+          for path in paths:
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          for path in [Path("legacy_v990/src/postmaster/whatsapp_runtime_v990.py"),
+                       Path("legacy_v990/src/postmaster/webgui_whatsapp_v990.py")]:
+              assert path.exists()
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          assert Path("plugin.yaml").exists()
+          print("Archived modules validated:",len(paths),"(no code executed)")
+          PY
