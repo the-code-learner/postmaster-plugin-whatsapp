@@ -28,5 +28,28 @@ jobs:
               assert path.exists()
               ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
           assert Path("plugin.yaml").exists()
-          print("Archived modules validated:",len(paths),"(no code executed)")
+          import hashlib, json
+          manifest=json.loads(Path("legacy_v990/SOURCE_MANIFEST.json").read_text())
+          assert manifest["source_commit_sha"]=="114408d2f0fa6d3f96735e7e64712218eec1ed10"
+          expected=manifest["files"]
+          actual={
+              p.relative_to(Path("legacy_v990")).as_posix()
+              for p in Path("legacy_v990").rglob("*")
+              if p.is_file() and p.name != "SOURCE_MANIFEST.json"
+          }
+          assert actual == {x["path"] for x in expected}, (
+              "missing or extra archived source files",
+              sorted({x["path"] for x in expected}-actual),
+              sorted(actual-{x["path"] for x in expected})
+          )
+          for item in expected:
+              body=(Path("legacy_v990")/item["path"]).read_bytes()
+              git_object=b"blob "+str(len(body)).encode()+b"\\0"+body
+              assert hashlib.sha1(git_object).hexdigest()==item["git_blob_sha1"], (
+                  "archived file changed from original PR #48",item["path"]
+              )
+              assert len(body)==item["bytes"]
+          print("Archived modules validated:",len(paths),
+                "source files integrity checked:",len(expected),
+                "(no code executed)")
           PY
