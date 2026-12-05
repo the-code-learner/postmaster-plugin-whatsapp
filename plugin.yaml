@@ -1,0 +1,40 @@
+# Postmaster v10 Plugin API v1 DRAFT — metadata only, NOT INSTALLABLE.
+# Requested rights are NOT granted automatically. Runtime scope selectors,
+# network constraints and credentials have to be implemented by the core.
+id: com.postmaster.whatsapp
+name: WhatsApp Companion
+version: 0.1.0-beta.1
+plugin_api: 1
+permissions:
+  - service: network.http
+    operation: request
+    required: true
+    purpose: Call explicit WhatsApp companion endpoints only after host allowlist approval
+  - service: files.shared
+    operation: read
+    required: false
+    purpose: Read only user-selected Stored Files for outbound media
+  - service: files.shared
+    operation: create
+    required: false
+    purpose: Save approved inbound media to Postmaster Stored Files
+mcp_tools:
+  - name: com_postmaster_whatsapp__status
+    description: Read WhatsApp companion connection status
+  - name: com_postmaster_whatsapp__start_pairing
+    description: Request an explicit local pairing session
+  - name: com_postmaster_whatsapp__reconnect
+    description: Explicitly reconnect a previously paired session
+  - name: com_postmaster_whatsapp__list_messages
+    description: List authorized WhatsApp message metadata
+  - name: com_postmaster_whatsapp__send_text
+    description: Send an explicitly authorized WhatsApp text message
+  - name: com_postmaster_whatsapp__send_media
+    description: Send approved Stored File media through WhatsApp
+  - name: com_postmaster_whatsapp__list_groups
+    description: List group metadata available to the companion
+  - name: com_postmaster_whatsapp__list_receipts
+    description: Read receipt events without emitting read receipts
+webgui:
+  - route: /dashboard/plugins/com.postmaster.whatsapp/home
+    label: WhatsApp
