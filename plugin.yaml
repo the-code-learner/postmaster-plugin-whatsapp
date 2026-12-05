@@ -1,15 +1,15 @@
 # Postmaster v10 Plugin API v1 DRAFT — metadata only, NOT INSTALLABLE.
-# Requested rights are NOT granted automatically. Runtime scope selectors,
+# Requested rights are NOT granted automatically. This manifest is INCOMPLETE
+# until host-enforced WhatsApp WebSocket/media network scopes are available.
+# Runtime scope selectors,
 # network constraints and credentials have to be implemented by the core.
 id: com.postmaster.whatsapp
 name: WhatsApp Companion
 version: 0.1.0-beta.1
 plugin_api: 1
 permissions:
-  - service: network.http
-    operation: request
-    required: true
-    purpose: Call explicit WhatsApp companion endpoints only after host allowlist approval
+  # WebSocket and media-network capabilities are NOT yet specified/enforceable
+  # by Plugin API v1. They must be added explicitly before installation.
   - service: files.shared
     operation: read
     required: false
