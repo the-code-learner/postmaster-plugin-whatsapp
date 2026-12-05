@@ -1,0 +1,270 @@
+{
+  "format_version": 1,
+  "source_repository": "the-code-learner/mail-task-mcp-server",
+  "source_pull_request": "https://github.com/the-code-learner/mail-task-mcp-server/pull/48",
+  "source_commit_sha": "114408d2f0fa6d3f96735e7e64712218eec1ed10",
+  "source_branch_at_capture": "feat/v9.9.0-r4",
+  "semantics": "Unmodified reference files; not installable v10 plugins; Git blob object IDs assert byte parity",
+  "files": [
+    {
+      "path": ".github/workflows/whatsapp-v990-controlled-interop.yml",
+      "git_blob_sha1": "e2f96850498470748b7c575e63d26c3faefecd27",
+      "bytes": 5003
+    },
+    {
+      "path": ".github/workflows/whatsapp-v990-offline-validation.yml",
+      "git_blob_sha1": "811eda69501c07beca9750ebdad3fb3781e7b9a8",
+      "bytes": 8464
+    },
+    {
+      "path": "docs/whatsapp-v990-release-gate.md",
+      "git_blob_sha1": "9c84d19564e6fbaa91d06603e0676dc1cb2bc884",
+      "bytes": 4448
+    },
+    {
+      "path": "scripts/whatsapp_v990_controlled_interop.py",
+      "git_blob_sha1": "5e0a30f4ea0c1d1e86ee8aadd669d69363b0452a",
+      "bytes": 22784
+    },
+    {
+      "path": "scripts/whatsapp_v990_network_smoke.py",
+      "git_blob_sha1": "07302e5e5aa67f08a7b5100eba8d9b9f583db943",
+      "bytes": 3474
+    },
+    {
+      "path": "scripts/whatsapp_v990_noise_registration_probe.py",
+      "git_blob_sha1": "b96c4028d9e114677c395f34eacb81ed916726bc",
+      "bytes": 4523
+    },
+    {
+      "path": "scripts/whatsapp_v990_noise_server_hello_probe.py",
+      "git_blob_sha1": "0f381478f7fd9f2545c9c88f43fa5044691d036f",
+      "bytes": 2763
+    },
+    {
+      "path": "scripts/whatsapp_v990_pair_device_probe.py",
+      "git_blob_sha1": "6442a13d853a3f9864d55dc8ed12fe6c7b6af640",
+      "bytes": 5668
+    },
+    {
+      "path": "src/postmaster/webgui_whatsapp_v990.py",
+      "git_blob_sha1": "a045a8854abafea53bda5e01edcb745d4ab99c1c",
+      "bytes": 6987
+    },
+    {
+      "path": "src/postmaster/whatsapp_runtime_v990.py",
+      "git_blob_sha1": "f19e5177ac3c23813c9a68dc0622fb3299f3c39b",
+      "bytes": 6878
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/__init__.py",
+      "git_blob_sha1": "3d04a345d5f69734732d8fbcf5ba914384b4ac84",
+      "bytes": 151
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/adapter.py",
+      "git_blob_sha1": "741aeebf6adffdb6fa34985dd416ce445dbc58a9",
+      "bytes": 66875
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/adv.py",
+      "git_blob_sha1": "b7cb9c5f6147e2e10ed2fefa01a2cd97e7b279a4",
+      "bytes": 8618
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/binary.py",
+      "git_blob_sha1": "e58364df467239f5e704b0fa6a387312767ee152",
+      "bytes": 14766
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/cert.py",
+      "git_blob_sha1": "ff87b79f1c09d267ea63bb54655786abb8c1cc6c",
+      "bytes": 4915
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/client_payload.py",
+      "git_blob_sha1": "9dc4324cfb5138e3d944a717a6e715eecd8fe97d",
+      "bytes": 8289
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/crypto.py",
+      "git_blob_sha1": "e80f889328fb8bc8c969895504d5a45e20827f96",
+      "bytes": 14957
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/groups.py",
+      "git_blob_sha1": "a29398b0ada6905610229019bf9d1f13f10ccd3b",
+      "bytes": 6536
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/handshake.py",
+      "git_blob_sha1": "42929ced44de7c9bc3d861cf8c995d49f7ea4011",
+      "bytes": 3838
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/jid.py",
+      "git_blob_sha1": "a9c02309f2d8a90648e51f11d151cc25bde0385b",
+      "bytes": 3449
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/media.py",
+      "git_blob_sha1": "5e8424e9310b76a70ccd183df35a000c1949ea13",
+      "bytes": 14925
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/messages.py",
+      "git_blob_sha1": "3af90a84c7011403550f1e0d3d05005ce643257f",
+      "bytes": 11109
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/pairing.py",
+      "git_blob_sha1": "ad1ab2e0f79861fe90639f90b6916895742b24b8",
+      "bytes": 2163
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/proto.py",
+      "git_blob_sha1": "506d7b319f0a2a9abb6aeb08cf711dff94897495",
+      "bytes": 2614
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/receipts.py",
+      "git_blob_sha1": "4bde397cb598f8d289334c451f9833294966f22f",
+      "bytes": 1513
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/sender_key.py",
+      "git_blob_sha1": "d8344a5a77f3bd004b58a55637c652044ecd1750",
+      "bytes": 15735
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/service.py",
+      "git_blob_sha1": "3c20eed9a852646fdbe01757172b9723b992fbf5",
+      "bytes": 11014
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/signal_keys.py",
+      "git_blob_sha1": "90e1c44fd51f6b080083f5d1a5523b395e951eb8",
+      "bytes": 4684
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/signal_server.py",
+      "git_blob_sha1": "715f23eb960b3c137f77661e16e972813b6b7cb8",
+      "bytes": 6913
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/signal_session.py",
+      "git_blob_sha1": "ec80fded1e29b20bd05c35f61d05fdfc5cc9ab77",
+      "bytes": 16448
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/signal_wire.py",
+      "git_blob_sha1": "95a06aa408a8cd19c7345d27cba2fd9f8205c541",
+      "bytes": 7656
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/store.py",
+      "git_blob_sha1": "6da18711469e73aec62365f907c42738455bd1f9",
+      "bytes": 5238
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/tokens.py",
+      "git_blob_sha1": "ccd39d41b74894b672f494f4c043634d5edf68ef",
+      "bytes": 25771
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/transport.py",
+      "git_blob_sha1": "37a34f6979a86d56ed80a97b3794b50eb5509068",
+      "bytes": 4152
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/usync.py",
+      "git_blob_sha1": "db3ccb77ddfc95d2912731fb999f01e839b96b5b",
+      "bytes": 4809
+    },
+    {
+      "path": "src/postmaster/whatsapp_v990/websocket_driver.py",
+      "git_blob_sha1": "e3a0b60704f4f2654bfc0578a49678394207ee70",
+      "bytes": 11461
+    },
+    {
+      "path": "tests/test_whatsapp_adapter_v990.py",
+      "git_blob_sha1": "98bcf39002a813ab8417c2de4d9d0e4f8bc773c4",
+      "bytes": 14140
+    },
+    {
+      "path": "tests/test_whatsapp_adv_v990.py",
+      "git_blob_sha1": "fdb5227ceb5f15dba9671a3fef368f68d20e215e",
+      "bytes": 3254
+    },
+    {
+      "path": "tests/test_whatsapp_cert_v990.py",
+      "git_blob_sha1": "2b9cc3b5b612368012dc7729da121853228d1c13",
+      "bytes": 2604
+    },
+    {
+      "path": "tests/test_whatsapp_client_payload_v990.py",
+      "git_blob_sha1": "e018cd70188482f3c12bbfca2e8c39c7049923ab",
+      "bytes": 2776
+    },
+    {
+      "path": "tests/test_whatsapp_controlled_harness_v990.py",
+      "git_blob_sha1": "91972c546e3f181137092ded85a892a930ff5322",
+      "bytes": 3120
+    },
+    {
+      "path": "tests/test_whatsapp_crypto_v990.py",
+      "git_blob_sha1": "c280164bab2043d4e89ff7fdab75c7794a28aba5",
+      "bytes": 2567
+    },
+    {
+      "path": "tests/test_whatsapp_groups_v990.py",
+      "git_blob_sha1": "4a1741699b273276a76510070b425ecc7b1aa420",
+      "bytes": 25790
+    },
+    {
+      "path": "tests/test_whatsapp_media_v990.py",
+      "git_blob_sha1": "16ac451f1a90fa174091caf70938c3a585d14a7c",
+      "bytes": 6621
+    },
+    {
+      "path": "tests/test_whatsapp_messages_v990.py",
+      "git_blob_sha1": "ce07799d3df1562354a26e5adbb260db3a86e161",
+      "bytes": 4586
+    },
+    {
+      "path": "tests/test_whatsapp_protocol_v990.py",
+      "git_blob_sha1": "564700190f0c4425ab1aacad925a3fdbf7be326c",
+      "bytes": 14916
+    },
+    {
+      "path": "tests/test_whatsapp_runtime_v990.py",
+      "git_blob_sha1": "86b1a6029795f8f60dc62cda247dc7345258b973",
+      "bytes": 8067
+    },
+    {
+      "path": "tests/test_whatsapp_sender_key_v990.py",
+      "git_blob_sha1": "3ad5cbb2495e619ffee61758ac192fd7bb0257ff",
+      "bytes": 5246
+    },
+    {
+      "path": "tests/test_whatsapp_signal_server_v990.py",
+      "git_blob_sha1": "06fd17be8c952e35290debbdf85fdbfd329c83fe",
+      "bytes": 3267
+    },
+    {
+      "path": "tests/test_whatsapp_signal_session_v990.py",
+      "git_blob_sha1": "2bec083011a1ec93ba458400183abaf6acd78a0a",
+      "bytes": 4316
+    },
+    {
+      "path": "tests/test_whatsapp_usync_v990.py",
+      "git_blob_sha1": "458c07d4a344498cfe5f8ef4d8e133df20ee5076",
+      "bytes": 2826
+    },
+    {
+      "path": "tests/test_whatsapp_websocket_native_v990.py",
+      "git_blob_sha1": "d2fe98cfb43b45f579b92f84d9d8de812fae67ae",
+      "bytes": 2393
+    }
+  ]
+}
