@@ -9,9 +9,10 @@ future WIT/Core broker MUST NOT contain the URL, provider CDN token, message,
 sender, original media key, SHA of plaintext, or Core authority token.
 
 IMPORTANT: This is only an untrusted request fingerprint. It NEVER grants
-network/file permissions. The trusted Core must independently resolve the
-host-issued source_handle, reverify the authenticated provider descriptor and
-run a scoped signed permission/egress check before downloading any bytes.
+network/file permissions. A provider-neutral Core broker must authenticate
+the caller, independently validate the host-issued capability and enforce
+signed scoped egress. Provider-specific message and media source validation
+belongs only to the independently installed WhatsApp plugin.
 """
 from __future__ import annotations
 
@@ -119,8 +120,9 @@ class OriginalMediaBrokerIntent:
             _deny()
 
     def to_untrusted_wit_fields(self)->dict[str,str]:
-        # Only short opaque identifiers leave the isolated plugin. Core's
-        # own signed original provider message store MUST re-read the source.
+        # Only short opaque identifiers leave the isolated plugin. The
+        # Core checks generic host-issued capability authority; the plugin
+        # alone owns provider-specific source/message verification.
         result={
             "abi":self.abi,
             "source_handle":self.source_handle,
