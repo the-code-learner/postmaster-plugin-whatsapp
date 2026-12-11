@@ -25,7 +25,7 @@ from typing import Final
 from urllib.parse import urlsplit
 
 _ABI: Final = "postmaster.whatsapp.media.source-handle.v1"
-_PLUGIN: Final = "com.postmaster.whatsapp"
+_PLUGIN: Final = "postmaster.whatsapp"
 _CDN_SUFFIXES: Final = (".whatsapp.net",".fbcdn.net")
 _HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z")
 _SOURCE_HANDLE = re.compile(r"wme_[0-9a-f]{32}\Z")
