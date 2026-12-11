@@ -16,7 +16,7 @@ The original work lives in branch `feat/v9.9.0-r4` of [mail-task-mcp-server](htt
 - Brokered selected Stored File access for media (no raw Postmaster `/data`).
 - Explicit, user-authorized messaging; no unsolicited messages or automatic pairing.
 - Existing asymmetric read receipt policy: reading does not emit a remote read receipt, explicit reply actions may.
-- Security defenses for incoming media URLs and redirects (see [#118](https://github.com/the-code-learner/mail-task-mcp-server/issues/118)).
+- Security defenses for incoming media URLs and redirects (see [plugin security #2](https://github.com/the-code-learner/postmaster-plugin-whatsapp/issues/2)).
 
 ## Current repository layout
 - `legacy_v990/src/postmaster/whatsapp_v990/`: archived protocol implementation copied from PR #48.
@@ -31,7 +31,7 @@ The original work lives in branch `feat/v9.9.0-r4` of [mail-task-mcp-server](htt
 The archived code is reference source and will keep legacy import assumptions. It is not automatically executed by `pip install`, the CI, or a ZIP installer. The initial CI validates source presence and Python syntax **without pairing an account or running network probes**. When the v10 runner exists, the integration and controlled-account tests must be ported and run in an isolated environment.
 
 ## Related work
-[Plugin API SDK](https://github.com/the-code-learner/postmaster-plugin-sdk) · [Plugin template](https://github.com/the-code-learner/postmaster-plugin-template) · [Marketplace](https://github.com/the-code-learner/postmaster-plugin-marketplace) · [Extraction issue #132](https://github.com/the-code-learner/mail-task-mcp-server/issues/132) · [Permission Broker PR #135](https://github.com/the-code-learner/mail-task-mcp-server/pull/135) · [Runner isolation #136](https://github.com/the-code-learner/mail-task-mcp-server/issues/136).
+[Plugin API SDK](https://github.com/the-code-learner/postmaster-plugin-sdk) · [Plugin template](https://github.com/the-code-learner/postmaster-plugin-template) · [Marketplace](https://github.com/the-code-learner/postmaster-plugin-marketplace) · [Plugin extraction issue #3](https://github.com/the-code-learner/postmaster-plugin-whatsapp/issues/3) · [Permission Broker PR #135](https://github.com/the-code-learner/mail-task-mcp-server/pull/135) · [Runner isolation #136](https://github.com/the-code-learner/mail-task-mcp-server/issues/136).
 
 ## License and caution
 Apache-2.0, subject to original repository notices. This is a separate, unofficial WhatsApp Web companion integration under development, not an integration endorsed by WhatsApp/Meta. Do not test with a personal identity; controlled acceptance requires dedicated accounts.
