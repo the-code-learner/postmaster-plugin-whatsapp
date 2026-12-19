@@ -4,6 +4,11 @@ Independent development repository for extracting WhatsApp integration from [Pos
 
 **Status: migration in progress — NOT INSTALLABLE, NOT PAIRED AND NOT RELEASED.** The previous WhatsApp v9.9 proof-of-implementation has not completed controlled-account interoperability acceptance. Do not treat copied legacy source as a working v10 plugin.
 
+### Where to start
+
+Follow the source provenance first. Review the migration checklist before evaluating compatibility. Pairing and production installation are outside this preview.
+[Selected changes](./docs/project-tour/changes.md)
+
 ## Source and provenance
 The original work lives in branch `feat/v9.9.0-r4` of [mail-task-mcp-server](https://github.com/the-code-learner/mail-task-mcp-server). We preserve a source snapshot in `legacy_v990/` with the original relative paths, rather than silently refactoring protocol/crypto code or claiming API compatibility.
 
