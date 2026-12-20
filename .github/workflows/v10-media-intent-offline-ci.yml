@@ -1,0 +1,60 @@
+name: WhatsApp v10 isolated opaque source media request contract (no network)
+
+on:
+  pull_request:
+    paths:
+      - 'src/postmaster_plugin_whatsapp/**'
+      - 'tests/test_media_intent.py'
+      - 'docs/v10-opaque-media-broker-intent.md'
+      - '.github/workflows/v10-media-intent-offline-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wa-v10-media-intent-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  never-network:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static compile inert source adapters
+        run: |
+          python -m py_compile src/postmaster_plugin_whatsapp/__init__.py src/postmaster_plugin_whatsapp/media_intent.py tests/test_media_intent.py
+      - name: Require 14 zero-skip source-handle, SSRF, privacy and archive-integrity tests
+        run: |
+          python - <<'PY'
+          import sys,unittest
+          sys.path.insert(0,"tests")
+          from test_media_intent import IndependentMediaSourceIntentTests
+          suite=unittest.defaultTestLoader.loadTestsFromTestCase(IndependentMediaSourceIntentTests)
+          run=unittest.TextTestRunner(verbosity=2).run(suite)
+          assert run.wasSuccessful() and run.testsRun==14
+          assert not run.skipped and not run.expectedFailures
+          PY
+      - name: Ensure no executable plugin ZIP, network client or archived-source modification
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          code=Path("src/postmaster_plugin_whatsapp/media_intent.py").read_text()
+          tree=ast.parse(code)
+          for forbidden in ("httpx", "requests", "subprocess", "socket", "ssl",
+                            "sqlite3", "postmaster.whatsapp_v990", "importlib"):
+              assert forbidden not in code,forbidden
+          assert not list(Path(".").rglob("*.wasm"))
+          assert not list(Path(".").rglob("*.whl"))
+          assert not list(Path(".").rglob("*.zip"))
+          assert Path("legacy_v990/SOURCE_MANIFEST.json").exists()
+          assert "NOT INSTALLABLE" in Path("README.md").read_text()
+          PY
